@@ -6,7 +6,7 @@ Welcome to the DBA-Architecture-Foundation wiki!
 
 **Physical** - we have the storage of our database, including datafiles,controlfiles,redologfile.
 
-**SGA** - The SGA (System Global Area) includes components such as the shared pool (which contains the SQL area , library cache , data dictionary cache and Optimizer), database buffer cache, redo log buffer, Java pool, large pool, and streams pool.
+**SGA** - The SGA (System Global Area) includes components such as the shared pool (which contains the SQL area , library cache , data dictionary cache  and Optimizer), database buffer cache, redo log buffer, Java pool, large pool, and streams pool.
 
 **Backgroug Processes**- The main background processes are SMON (System Monitor), PMON (Process Monitor), DBWn (Database Writer), ARCn (Archiver), CKPT (Checkpoint), and LGWR (Log Writer).
 
@@ -14,4 +14,33 @@ Welcome to the DBA-Architecture-Foundation wiki!
 **Library Cache** ---- The library cache is used to check and reuse parsed SQL and performs syntax validation.
 **Data Dictionary** ----- The data dictionary is used for semantic checking, such as validating table names, column names, and user permissions.
 **Optimizer** ---- The optimizer generates multiple execution plans and selects the most efficient one.
+
+**Data Buffer Cache** ---- The database buffer cache temporarily stores data blocks. These blocks are categorized into four types: free blocks, pinned                          blocks, clean (or unmodified) blocks, and dirty blocks.
+                           Free blocks are available for use, pinned blocks are currently in use, clean blocks are not modified, and dirty blocks have  been modified but not yet written to disk.
+
+**Cache Hit And Cache Miss** ----- In the database buffer cache, there are two possible outcomes when a query requests a data block: 
+                                   A cache hit occurs when the requested data block is already present in the buffer cache, allowing fast access.
+                                   A cache miss occurs when the data block is not in the cache, requiring it to be read from disk.
+
+**DDl and DML statements** ----- DML statements are used to manipulate data, such as SELECT, INSERT, UPDATE, and DELETE, whereas DDL statements are used  to define or modify the database structure, such as CREATE, ALTER, DROP, and TRUNCATE.
+                                 DML → INSERT, UPDATE, DELETE (modify data)
+                                 DDL → CREATE, ALTER, DROP (structure)
+                                 DQL → SELECT (retrieve data)
+
+**Redolog Buffer Cache** ------  The redo log buffer temporarily stores all changes made by DML and DDL statements.
+                                 When a COMMIT is issued, these changes are written to the redo log files along with a System Change Number (SCN)
+
+**User Process and Server Process** ----- The user process is a client-side process that sends SQL requests to the database, while the server process                receives those requests, processes them by interacting with the SGA and database files, and returns the results back to the user
+
+                                  __________________________________BACKGROUND PROCESSES__________________________________
+
+DBWn
+LGWR
+CKPT
+SMON
+PMON
+ARCn
+
+____DBWn____ ---- In Oracle Database, DBWn (Database Writer)—like DBW0, DBW1, DBW2—is a background process that writes changed (dirty blocks) from the   buffer cache   (memory) to data files (disk). The “n” means there can be multiple DB Writer processes for better performance. It does not write all data, only the modified data, and works when needed, such as when memory is full or during checkpoints, to keep data safe and free up space.
+
 
