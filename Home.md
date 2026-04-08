@@ -1,4 +1,4 @@
-Welcome to the DBA-Architecture-Foundation wiki!
+____________________________________________________Welcome to the DBA-Architecture-Foundationwiki!______________________________________________________
 
 1. Oracle database architecture divided into two parts ---- Logical  , Physical
 
@@ -34,12 +34,12 @@ Welcome to the DBA-Architecture-Foundation wiki!
 
                                   __________________________________BACKGROUND PROCESSES__________________________________
 
-DBWn
-LGWR
-CKPT
-SMON
-PMON
-ARCn
+> DBWn
+> LGWR
+> CKPT
+> SMON
+> PMON
+> ARCn
 
 ____DBWn____ ---- In Oracle Database, DBWn (Database Writer)—like DBW0, DBW1, DBW2—is a background process that writes changed (dirty blocks) from the   buffer cache   (memory) to data files (disk). The “n” means there can be multiple DB Writer processes for better performance. It does not write all data, only the modified data, and works when needed, such as when memory is full or during checkpoints, to keep data safe and free up space.
 
