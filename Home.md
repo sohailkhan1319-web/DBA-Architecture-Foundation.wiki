@@ -42,5 +42,7 @@ ____________________________________________________Welcome to the DBA-Architect
 > ARCn
 
 ____DBWn____ ---- In Oracle Database, DBWn (Database Writer)—like DBW0, DBW1, DBW2—is a background process that writes changed (dirty blocks) from the   buffer cache   (memory) to data files (disk). The “n” means there can be multiple DB Writer processes for better performance. It does not write all data, only the modified data, and works when needed, such as when memory is full or during checkpoints, to keep data safe and free up space.
+ 
 
+Keep up the good work buddy!
 
