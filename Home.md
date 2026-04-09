@@ -30,7 +30,7 @@ ____________________________________________________Welcome to the DBA-Architect
 **Redolog Buffer Cache** ------  The redo log buffer temporarily stores all changes made by DML and DDL statements.
                                  When a COMMIT is issued, these changes are written to the redo log files along with a System Change Number (SCN)
 
-**User Process and Server Process** ----- The user process is a client-side process that sends SQL requests to the database, while the server process                receives those requests, processes them by interacting with the SGA and database files, and returns the results back to the user
+**User Process and Server Process** -----  The user process is a client-side process that sends SQL requests to the database, while the server process                            receives those requests, processes them by interacting with the SGA and database files, and returns the results back to the user
 
                                   __________________________________BACKGROUND PROCESSES__________________________________
 
@@ -43,6 +43,32 @@ ____________________________________________________Welcome to the DBA-Architect
 
 ____DBWn____ ---- In Oracle Database, DBWn (Database Writer)—like DBW0, DBW1, DBW2—is a background process that writes changed (dirty blocks) from the   buffer cache   (memory) to data files (disk). The “n” means there can be multiple DB Writer processes for better performance. It does not write all data, only the modified data, and works when needed, such as when memory is full or during checkpoints, to keep data safe and free up space.
  
+**__CKPT (Checkpoint Process)__**  In Oracle Database is a background process that updates checkpoint information (like SCN) in the datafile headers and control files, and signals DBWR to write dirty buffers to disk.
 
-Keep up the good work buddy!
+**Checkpoint information typically includes:**
+
+                                             SCN (System Change Number)
+                                             Redo log sequence number
+                                             Checkpoint position (in redo log)
+                                             Timestamp of checkpoint
+
+In Oracle Database, there are two types of checkpoints: Incremental and Full checkpoint.
+
+Feature                        Incremental Checkpoint                     Full (Complete) Checkpoint
+
+Execution                       Continuous (background)                   Occurs at specific events
+Data Writing                    Gradual (some dirty buffers)              Maximum/all dirty buffers
+Trigger                         Automatic (based on workload)             Manually Shutdown, log switch, offline(datafile/Tablespace)
+Performance Impact              Low (smooth I/O)                          High (heavy I/O spike)
+Header Update                   Control file + Datafile                   Control file + Datafile
+Purpose                         Reduce recovery time gradually            Ensure full consistency
+
+**LGWR(Log Writer)** - In Oracle Database lgwr is a background process that writes redo entries from the redo log buffer to the redo log files.
+                       LGWR writes redo entries along with SCN, which helps in recovery and consistency.
+ **When LGWR Writes**
+
+                       On COMMIT (most important)
+                       When redo log buffer is 1/3rd full
+                       Before DBWR writes dirty buffers to datafiles
+                       At least every 3 seconds
 
