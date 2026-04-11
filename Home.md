@@ -108,3 +108,51 @@ SPFILE (Server Parameter File)
                             Changes can be made using:
                             ALTER SYSTEM SET parameter=value SCOPE=SPFILE/BOTH;
                             SPFILE is automatic and dynamic
+___*******NOTE*******___   Both PFILE and SPFILE are stored in the default Oracle home location $ORACLE_HOME/dbs
+(/u01/app/oracle/product/19.0.0/dbhome_1/dbs/(init.ora) , (spfile.ora)
+
+In Oracle Database, datafiles are organized into different tablespaces:
+
+**SYSTEM ** Tablespace stores metadata like users, privileges, and data dictionary.
+**SYSAUX**  Is an auxiliary tablespace that stores monitoring data like AWR snapshots.
+**USERS**   Tablespace stores user data such as tables and indexes.
+**TEMP**    Tablespace is used for temporary operations like sorting, grouping, and joins.
+**UNDO**    Tablespace stores old data for rollback and read consistency, and works based on undo retention.
+
+If undo data is overwritten before a query finishes, it can lead to ORA-01555 (snapshot too old error).
+
+**NOTE**   Undo retention (default ~15 minutes, depends on configuration)
+           Happens when:
+           Query runs too long
+           Undo data is overwritten before query completes
+Reason:
+ 
+          Undo retention expired OR space is insufficient
+
+**PGA (Program Global Area)**
+                              PGA is a private memory area allocated for each server process
+                              It is created outside the SGA (instance memory)
+                              Used only by a single user/session
+**Contains:**
+                              sorting area (ORDER BY, GROUP BY)
+                              SQL work areas
+                              session-specific processing data
+                              PGA is mainly used in dedicated server mode
+
+**UGA (User Global Area)**
+                              UGA stores session-related information
+                              Its location depends on server type:
+                              Dedicated server process → UGA is inside PGA
+                              Shared server process → UGA is inside SGA (Large Pool)
+
+**DATAFILES & TABLESPACES**   In Oracle Database, datafiles are physical files stored on disk, while tablespaces are logical structures used to organize data.
+                              A tablespace can have multiple datafiles, and a database can have up to 1022 datafiles (based on DB configuration like DB_FILES parameter).
+                              The maximum size of a datafile depends on block size, for example:
+
+                              8 KB block → 32 GB
+                              4 KB → 16 GB
+                              16 KB → 64 GB
+
+                             There are two types of tablespaces:
+                             Smallsize → multiple datafiles
+                             Bigsize → single large datafile (can go up to TB range)
