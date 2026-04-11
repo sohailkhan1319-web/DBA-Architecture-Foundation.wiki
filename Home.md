@@ -71,4 +71,40 @@ Purpose                         Reduce recovery time gradually            Ensure
                        When redo log buffer is 1/3rd full
                        Before DBWR writes dirty buffers to datafiles
                        At least every 3 seconds
+**SMON (System Monitor)** - Is a background process in Oracle Database responsible mainly for instance recovery and system maintenance.
 
+                            In case of a crash or abnormal shutdown, SMON performs instance recovery in two phases:
+
+                            First, it reads the redo log files and archived logs and applies all committed transactions to the datafiles (roll forward).
+                            Then, it identifies any uncommitted transactions and rolls them back using undo data.
+
+                            This ensures the database is brought back to a consistent state.
+
+                            Additionally, SMON also cleans up temporary segments and performs space management tasks when required.
+
+**PMON (Process Monitor)** - Is a background process in Oracle Database responsible for process recovery.
+
+When a user process fails, PMON cleans up the failed session, releases resources such as memory and locks, and rolls back any uncommitted transactions. It also frees up resources in memory structures like the database buffer cache and helps restart failed server processes and register the instance with the listener.
+
+**ARCn (Archiver process)** - Is a background process in Oracle Database responsible for archiving redo log files.
+
+                              When the database is running in ARCHIVELOG mode and a redo log file becomes full, ARCn copies the contents of the redo log    file to archived log files for backup and recovery purposes.
+
+                             These archived logs are essential for:
+                             Media recovery
+                             Point-in-time recovery
+
+
+PFILE (Parameter File)
+                             It is a text file (init.ora)
+                             Can be manually edited
+                             Changes require a database restart to take effect
+                             Less flexible and used mostly for basic configuration or recovery
+                             PFILE is manual and static
+
+SPFILE (Server Parameter File)
+                            It is a binary file (spfile.ora)
+                            Cannot be edited manually (managed using SQL commands)
+                            Changes can be made using:
+                            ALTER SYSTEM SET parameter=value SCOPE=SPFILE/BOTH;
+                            SPFILE is automatic and dynamic
