@@ -156,3 +156,4 @@ Reason:
                              There are two types of tablespaces:
                              Smallsize → multiple datafiles
                              Bigsize → single large datafile (can go up to TB range)
+
