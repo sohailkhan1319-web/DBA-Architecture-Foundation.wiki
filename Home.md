@@ -157,3 +157,37 @@ Reason:
                              Smallsize → multiple datafiles
                              Bigsize → single large datafile (can go up to TB range)
 
+Row-Level Lock (TX Lock)
+                             Applied on individual rows
+                             Triggered by: INSERT, UPDATE, DELETE
+                             Lock type: TX (Transaction Lock)
+                     Prevents:
+                             Other sessions from modifying same rows
+                     Allows:
+                             Reads using read consistency (UNDO)
+
+Table-Level Lock (TM Lock)
+                                Applied on entire table
+                      Lock type: TM (DML Enqueue Lock)
+Occurs:
+                            Automatically during DML
+                            Explicitly using LOCK TABLE
+Lock modes:
+            RS (Row Share)
+            RX (Row Exclusive)
+            S (Share)
+            SRX (Share Row Exclusive)
+            X (Exclusive)
+Prevents:
+            Conflicting DML / DDL operations
+
+Deadlock
+              Situation where sessions block each other cyclically
+Example:
+             Session 1 → Row A → waits for Row B
+             Session 2 → Row B → waits for Row A
+Oracle action:
+              Detects automatically
+              Kills one transaction
+Error:
+              ORA-00060: deadlock detected
