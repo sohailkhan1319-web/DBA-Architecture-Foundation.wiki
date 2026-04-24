@@ -157,7 +157,7 @@ Reason:
                              Smallsize → multiple datafiles
                              Bigsize → single large datafile (can go up to TB range)
 
-Row-Level Lock (TX Lock)
+**Row-Level Lock (TX Lock)**
                              Applied on individual rows
                              Triggered by: INSERT, UPDATE, DELETE
                              Lock type: TX (Transaction Lock)
@@ -166,7 +166,7 @@ Row-Level Lock (TX Lock)
                      Allows:
                              Reads using read consistency (UNDO)
 
-Table-Level Lock (TM Lock)
+**Table-Level Lock (TM Lock)**
                                 Applied on entire table
                       Lock type: TM (DML Enqueue Lock)
 Occurs:
@@ -181,7 +181,7 @@ Lock modes:
 Prevents:
             Conflicting DML / DDL operations
 
-Deadlock
+**Deadlock**
               Situation where sessions block each other cyclically
 Example:
              Session 1 → Row A → waits for Row B
