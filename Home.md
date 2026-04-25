@@ -1,5 +1,7 @@
 
 <img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/dda8fc46-726a-43c2-a260-79a8785de22c" />
+
+
 ____________________________________________________Welcome to the DBA-Architecture-Foundationwiki!______________________________________________________
 
 1. Oracle database architecture divided into two parts ---- Logical  , Physical
