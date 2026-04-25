@@ -64,7 +64,7 @@ Execution                       Continuous (background)                   Occurs
 Data Writing                    Gradual (some dirty buffers)              Maximum/all dirty buffers
 Trigger                         Automatic (based on workload)             Manually Shutdown, log switch, offline(datafile/Tablespace)
 Performance Impact              Low (smooth I/O)                          High (heavy I/O spike)
-Header Update                   Control file + Datafile                   Control file + Datafile
+Header Update                   Control file                              Control file + Datafile
 Purpose                         Reduce recovery time gradually            Ensure full consistency
 
 **LGWR(Log Writer)** - In Oracle Database lgwr is a background process that writes redo entries from the redo log buffer to the redo log files.
