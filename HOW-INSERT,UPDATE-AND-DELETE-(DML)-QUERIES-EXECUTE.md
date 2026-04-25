@@ -1,5 +1,6 @@
 ****************************************************** INSERT , UPDATE AND DELETE EXECUTION PLAN******************************************************
 
+
 SQL (INSERT / UPDATE / DELETE)
                       │
                       ▼
@@ -36,3 +37,14 @@ SQL (INSERT / UPDATE / DELETE)
                       │
                       ▼
                   DATAFILES
+
+
+First, SQL statement comes and parsing happens, including syntax and semantic check.
+Then Oracle searches or creates the data block in buffer cache.
+
+For INSERT, a new row is created.
+For UPDATE, old data is stored in undo and new data is updated.
+For DELETE, old data is stored in undo and the row is marked as deleted.
+
+All changes are recorded in redo log buffer.
+Then LGWR writes redo to redo log files, and DBWn writes the data to datafiles.
