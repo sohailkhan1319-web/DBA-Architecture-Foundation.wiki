@@ -2,9 +2,9 @@
 
 Backup is a copy of database files used for recovery during failure or data loss.
 
-                                                                      BACKUP
+                                                                      ****BACKUP****
 
-                             HOT BACKUP                                                                       COLD BACKUP                                                                           Taken while database is OPEN                                                     Taken while database is CLOSED
+                             ****HOT BACKUP****                                                                  ****COLD BACKUP****                                                                           Taken while database is OPEN                                                     Taken while database is CLOSED
                        Also called ONLINE backup                                                        Also called OFFLINE backup
                        Requires ARCHIVELOG mode                                                         ARCHIVELOG mode not required
                        Users can access database during backup                                          Users cannot access database
@@ -16,9 +16,9 @@ Backup is a copy of database files used for recovery during failure or data loss
                        Backup is inconsistent                                                           Backup is consistent
 
 
-                                                                      HOT BACKUP
+                                                                      ****HOT BACKUP****
 
-                          PHYSICAL HOT BACKUP                                                                     LOGICAL HOT BACKUP
+                       ****PHYSICAL HOT BACKUP****                                                           ****LOGICAL HOT BACKUP****
 
                          Taken while DB is OPEN                                                             Taken while DB is OPEN
                          Uses RMAN                                                                          Uses EXPDP 
@@ -34,7 +34,7 @@ Backup is a copy of database files used for recovery during failure or data loss
 
 ********************************************************************RESTORE & RECOVER********************************************************************
 
-                          RESTORE                                                                            RECOVER
+                      ****RESTORE****                                                                     ****RECOVER****
                      
                    Retrieves backup files                                                            Applies redo logs
                    Replaces damaged/missing files                                                    Makes database transaction consistent
@@ -45,11 +45,11 @@ Backup is a copy of database files used for recovery during failure or data loss
                    Does not make DB current                                                          Brings DB to latest state
 
 
-                                                                     RECOVERY (RMAN)
+                                                                ****RECOVERY (RMAN)****
 
 Complete recovery restores the database to the latest committed transaction with no data loss, whereas incomplete recovery restores the database only up to a specific point in time or SCN.
 
-                         COMPLETE RECOVERY                                                                INCOMPLETE RECOVERY
+                     ****COMPLETE RECOVERY****                                                       ****INCOMPLETE RECOVERY****
 
                      No data loss                                                                    Possible data loss
                      Recovers till latest transaction                                                Recovers till specific point
@@ -57,9 +57,9 @@ Complete recovery restores the database to the latest committed transaction with
                      OPEN normally                                                                   OPEN RESETLOGS required
                      Full synchronization                                                            Partial recovery
 
-                                               DIFFERENCE BETWEEN CONSISTENT BACKUP AND INCONSISTENT BACKUP
+                                          ****DIFFERENCE BETWEEN CONSISTENT BACKUP AND INCONSISTENT BACKUP****
 
-                         CONSISTENT BACKUP                                                                     INCONSISTENT BACKUP
+                   ****CONSISTENT BACKUP****                                                              ****INCONSISTENT BACKUP****
   
                  Backup taken after proper DB shutdown                                               Backup taken while DB is running
                  Also called Cold Backup                                                             Also called Hot Backup
@@ -72,23 +72,23 @@ Complete recovery restores the database to the latest committed transaction with
                  Example: Cold backup, EXPDP with CONSISTENT=Y                                       Example: RMAN hot backup
 
 
-                                                                  INCREMENTAL BACKUP
+                                                              ****INCREMENTAL BACKUP****
 
                               Incremental backup stores only changed blocks instead of taking full database backup every time
 
-Reduces:
+``Reduces:``
              Backup size
              Backup time
              Storage usage
              Taken using RMAN
 
-                                                            TYPES OF INCREMENTAL BACKUP
+                                                         ****TYPES OF INCREMENTAL BACKUP****
 
 Level 0 Backup
 Level 1 Differential Backup
 Level 1 Cumulative Backup
 
-          LEVEL 0 BACKUP                                 LEVEL 1 DIFFERENTIAL BACKUP                                 LEVEL 1 CUMULATIVE BACKUP
+     ****LEVEL 0 BACKUP****                              ****LEVEL 1 DIFFERENTIAL BACKUP****                       ****LEVEL 1 CUMULATIVE BACKUP****
 
  Base backup for incremental strategy                    Backs up blocks changed since last -                   Backs up all changes since last Level 0
  Similar to full backup                                  Level 0 backup OR Level 1 backup                       Backup.
@@ -99,10 +99,10 @@ Level 1 Cumulative Backup
                                                          Changes since Monday only                              All changes since Sunday Level 0
 
 
-                                                DIFFERENCE BETWEEN DIFFERENTIAL & CUMULATIVE 
+                                              ******DIFFERENCE BETWEEN DIFFERENTIAL & CUMULATIVE****** 
 
 
-                      DIFFERENTIAL                                                                      CUMULATIVE
+                   ****DIFFERENTIAL****                                                                ****CUMULATIVE****
 
                  Changes since last Level 1/0                                                    Changes since last Level 0
                  Smaller backup                                                                  Larger backup
