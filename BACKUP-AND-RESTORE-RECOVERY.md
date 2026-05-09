@@ -129,3 +129,13 @@ Level 1 Cumulative Backup
                                                                                                           May 2 ←————→ May 9
                                                                                                           Recovery possible within this range.
 
+                                                ******** OBSOLETE VS EXPIRED BACKUP IN RMAN********
+
+                            OBSOLETE BACKUP                                                            EXPIRED BACKUP
+
+               Backup no longer needed by retention policy                               Backup physically missing from disk/tape
+               CHECK by RMAN retention policy                                            CHECK by CROSSCHECK command
+               Backup file may still exist physically                                    Backup file does not exist physically
+               Safe to delete                                                            Needs catalog synchronization
+               Logical status                                                            Physical status
+               Deleted using DELETE OBSOLETE                                             Deleted using DELETE EXPIRED
