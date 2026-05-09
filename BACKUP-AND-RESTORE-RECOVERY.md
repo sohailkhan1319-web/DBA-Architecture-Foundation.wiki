@@ -108,3 +108,24 @@ Level 1 Cumulative Backup
                  Smaller backup                                                                  Larger backup
                  Slower recovery                                                                 Faster recovery
                  Less storage                                                                    More storage
+
+
+                                                             ******RMAN RETENTION POLICY******
+
+                       RMAN retention policy defines how long backups should be retained and which backups become obsolete. 
+
+                                                                TYPES OF RETENTION POLICY
+
+                   REDUNDANCY                                                                                           RECOVERY WINDOW
+
+           Keeps a specified number of backups.                                                    Keeps backups needed to recover the database
+           Older backups become obsolete automatically.                                            within a specified number of days.
+           Simple to manage                                                                        Better recovery flexibility
+           No guaranteed time-based recovery                                                       Uses more storage
+           CONFIGURE RETENTION POLICY TO REDUNDANCY 2;                                             Older backups become obsolete. 
+           EXAMPLE - Backup 1    Obsolete                                                       CONFIGURE RETENTION POLICY TO RECOVERY WINDOW OF 7 DAYS;
+                     Backup 2    KEEP                                                           EXAMPLE - If today = May 9
+                     Backup 3    KEEP                                                                     Recovery window 7 days means:
+                                                                                                          May 2 ←————→ May 9
+                                                                                                          Recovery possible within this range.
+
